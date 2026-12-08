@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "call": "detect_fire",
+      "args": [
+        {
+          "temp_c": 42,
+          "humidity": 12,
+          "smoke_ppm": 850,
+          "wind_kmh": 35
+        }
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "HIGH_RISK"
+      }
+    },
+    {
+      "call": "detect_fire",
+      "args": [
+        {
+          "temp_c": 20,
+          "humidity": 80,
+          "smoke_ppm": 50,
+          "wind_kmh": 5
+        }
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": "LOW_RISK"
+      }
+    },
+    {
+      "call": "priority_score",
+      "args": [
+        {
+          "temp_c": 45,
+          "humidity": 10,
+          "smoke_ppm": 1200
+        }
+      ],
+      "setup": [],
+      "expect": {
+        "type": "equals",
+        "value": 1.0
+      }
+    },
+    {
+      "call": "score_document",
+      "args": [
+        {
+          "temp_c": 42,
+          "humidity": 12,
+          "smoke_ppm": 850,
+          "wind_kmh": 35
+        },
+        "Chaguanas"
+      ],
+      "setup": [],
+      "expect": {
+        "type": "field_equals",
+        "field": "risk",
+        "value": "HIGH_RISK"
+      }
+    },
+    {
+      "call": "list_references",
+      "args": [
+        "Chaguanas"
+      ],
+      "setup": [
+        {
+          "call": "score_document",
+          "args": [
+            {
+              "temp_c": 42,
+              "humidity": 12,
+              "smoke_ppm": 850,
+              "wind_kmh": 35
+            },
+            "Chaguanas"
+          ]
+        }
+      ],
+      "expect": {
+        "type": "type",
+        "value": "list"
+      }
+    },
+    {
+      "call": "verify_reference",
+      "args": [
+        "Chaguanas",
+        "HIGH_RISK"
+      ],
+      "setup": [
+        {
+          "call": "score_document",
+          "args": [
+            {
+              "temp_c": 42,
+              "humidity": 12,
+              "smoke_ppm": 850,
+              "wind_kmh": 35
+            },
+            "Chaguanas"
+          ]
+        }
+      ],
+      "expect": {
+        "type": "equals",
+        "value": true
+      }
+    }
+  ]
+}
